@@ -32,6 +32,7 @@
     mrb g duneana
     mrb g duneexamples
     mrb g dunesw
+    mrb uc
 
     cd $MRB_BUILDDIR
     mrbsetenv
