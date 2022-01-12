@@ -42,3 +42,51 @@
     # the dune build nodes have 16 cores and enough memory to run the build with -j16
 
     mrb i -j16
+
+## Example script from Chris Green that builds dunsim, dunesw, protoduneana and duneprototypes
+
+    #!/bin/bash
+    
+    if (return 0 2>/dev/null); then
+      _THIS_SCRIPT_IS_SOURCED=1
+    else
+      unset _THIS_SCRIPT_IS_SOURCED
+    fi
+
+    fail() {
+      local status=$?
+      echo "FAILED $*" 1>&2
+      (( _THIS_SCRIPT_IS_SOURCED )) || exit $status
+      return $status
+    }
+    
+    CQUAL=e20
+    MRBTOP=mrb-dune-2022-01-11
+    WORKDIR=~greenc/work/cet-is/build
+    BTYPE=prof
+    QUALS="$CQUAL:$BTYPE"
+    QUALDIR="${QUALS//:/-}"
+    PKGS=(dunesim dunesw protoduneana duneprototypes)
+    
+    source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh || \
+      fail "sourcing ${DUNE_SETUP##*/}" || return
+
+    cd "$WORKDIR" && \
+      rm -rf "$MRBTOP" && \
+      mkdir "$MRBTOP" && \
+      cd "$MRBTOP" && \
+      mrb newDev -q "$QUALS" -T "$QUALDIR" || \
+        fail "initializing MRB development area $WORKDIR/$MRBTOP"
+    source "$WORKDIR/$MRBTOP/$QUALDIR/"localProducts*/setup || \
+      fail "sourcing local setup script for $MRBTOP" || return
+
+    for pkg in ${PKGS[*]:+"${PKGS[@]}"}; do
+      mrb g "$pkg" || fail "checkout for $pkg" || return
+    done
+    
+    mrb uc && mrbsetenv || fail "final per-build config for $MRBTOP" || return
+     
+    cd "$MRB_BUILDDIR" || \
+      fail "entering MRB build directory $MRB_BUILDDIR" || return
+    
+    mrb i -j16
