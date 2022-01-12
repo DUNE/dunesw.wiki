@@ -45,6 +45,9 @@
 
 ## Example script from Chris Green that builds dunsim, dunesw, protoduneana and duneprototypes
 
+  It has better error handling.  Note that when a subset of products is checked out and built, all
+intermediate products in the dependency tree must also be checked out and built.
+
     #!/bin/bash
     
     if (return 0 2>/dev/null); then
