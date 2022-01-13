@@ -31,6 +31,7 @@
     mrb g dunereco
     mrb g duneana
     mrb g duneexamples
+    mrb g protoduneana
     mrb g dunesw
     mrb uc
 
