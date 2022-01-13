@@ -22,6 +22,8 @@
 
     # checks out the develop versions of the split repositories
     # use the -t <tag> option to check out a specific tag
+    # you can use mrb g dune_suite to get all the code below plus duneutil
+
     mrb g dunecore
     mrb g duneopdet
     mrb g dunesim
