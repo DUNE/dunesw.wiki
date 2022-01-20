@@ -7,7 +7,7 @@
 ## Introduction
 dunesw is the overarching package of the DUNE software suite. It ultimately depends on [LArSoft](https://github.com/LArSoft/) (through its dependencies on the rest of the software suite). This is an event-processing package which itself is based on [art](https://github.com/art-framework-suite). LArSoft usually has a weekly release, and the DUNE software suite will have a new release built on each weekly release.
 
-dunesw is the top of the DUNE software stack shown below. 
+dunesw is the top of the DUNE software stack as shown below. The rest of the software suite includes duneexamples, dunedataprep, protoduneana, duneprototypes, duneana, dunesim, dunecalib, duneopdet, dunereco, dunecore, and duneutil. Their relations/dependencies are shown within the figure below.
 ![](https://github.com/calcuttj/split_dunetpc/blob/main/first_try/ups_depgraph/dg-000001.png)
 
 
