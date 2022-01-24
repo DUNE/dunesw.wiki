@@ -12,4 +12,10 @@ dunesw is the top of the DUNE software stack as shown below. The rest of the sof
 
 
 ## Quick Start
-A version of dunesw can be quickly set up using `ups` commands. This is useful if you do not need to make any developments to code within 
+A version of dunesw can be quickly set up using `ups` commands. This is useful if you do not need to make any developments to code within any of the sub-repositories. To list the available versions of dunesw, use:
+
+```ups list -aK+ dunesw```
+
+To set up a version of dunesw use
+
+```setup dunesw <version> -q <quals>```
