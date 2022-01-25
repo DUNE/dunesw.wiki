@@ -55,10 +55,15 @@ This will need to be done every time you want to work/build code in this develop
 ## Getting the Code
 Now that the environment is configured, you can start getting the code from `git` using commands from `mrb`.
 
-For example, you can retrieve the entire DUNE software stack by simply executing the following
+You can clone the entire software suite by simply using the following
 
-```mrb g dune_suite```
+```
+mrb g dune_suite
+```
 
+Note, however, that this is generally **not recommended** for normal development. One motivation behind the deprecation of `dunetpc` and the creation of the DUNE suite was to reduce the amount of code that a developer needs to build at once. Instead, it is recommended that developers checkout subsets of the suite.
+
+### Building subsets of 
 
 ## Upgrading your LArSoft Version
 
