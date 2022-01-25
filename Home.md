@@ -63,7 +63,7 @@ mrb g dune_suite
 
 Note, however, that this is generally **not recommended** for normal development. One motivation behind the deprecation of `dunetpc` and the creation of the DUNE suite was to reduce the amount of code that a developer needs to build at once. Instead, it is recommended that developers checkout subsets of the suite.
 
-### Building subsets of 
+### Building Subsets of the Suite
 
 ## Upgrading your LArSoft Version
 
