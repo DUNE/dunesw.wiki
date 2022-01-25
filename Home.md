@@ -20,7 +20,7 @@ To set up a version of dunesw use
 
 ```setup dunesw <version> -q <quals>```
 
-## Setting Up a Development Area
+## Starting a Development Area
 In order to develop/edit any of the software stack, a LArSoft development area is required. This area will be located in a subdirectory within a larger `workspace` directory (i.e. /dune/app/users/<username> on a dunegpvm). Create a new directory in your workspace with a name of your choosing (i.e. `larsoft`) and enter it
 
 ```
@@ -34,4 +34,32 @@ Now it is time to configure this directory as a development area:
 
 where `<version>` and `<qual>` are your choice. Normally, `<version>` will correspond to the LArSoft version found within [dunecore's current product dependency file](https://github.com/DUNE/dunecore/blob/develop/ups/product_deps#L37). Note that if you intend to work on a different commit of one of the repositories, the LArSoft version will change accordingly. 
 
+At this point, the following directories will be found in your `larsoft` area:
+```
+srcs/
+localProducts_larsoft_<version>_<qual>/
+build_slf7.x86_64/
+```
+
+`srcs/` will be mostly empty except for a barebones CMake file, `localProducts*/` will have a single script called `setup`, and `build_slf7.x86_64` will be empty. 
+
+This will only need to be done once for the given development area.
+
+## Setting up Your Development Area
+Now that you have a development area in `larsoft`, it is time to set some environment variables defining where the source code is, where it will be built, and where it will finally be installed (`localProducts`). 
+
+```source /path/to/larsoft/localProducts_<version>_<qual>/setup```
+
+This will need to be done every time you want to work/build code in this development area
+
+## Getting the Code
+Now that the environment is configured, you can start getting the code from `git` using commands from `mrb`.
+
+For example, you can retrieve the entire DUNE software stack by simply executing the following
+
+```mrb g dune_suite```
+
+
 ## Upgrading your LArSoft Version
+
+## Troubleshooting
