@@ -19,3 +19,19 @@ A version of dunesw can be quickly set up using `ups` commands. This is useful i
 To set up a version of dunesw use
 
 ```setup dunesw <version> -q <quals>```
+
+## Setting Up a Development Area
+In order to develop/edit any of the software stack, a LArSoft development area is required. This area will be located in a subdirectory within a larger `workspace` directory (i.e. /dune/app/users/<username> on a dunegpvm). Create a new directory in your workspace with a name of your choosing (i.e. `larsoft`) and enter it
+
+```
+mkdir larsoft
+cd larsoft
+```
+
+Now it is time to configure this directory as a development area:
+
+```mrb newDev -v <version> -q <qual>``` 
+
+where `<version>` and `<qual>` are your choice. Normally, `<version>` will correspond to the LArSoft version found within [dunecore's current product dependency file](https://github.com/DUNE/dunecore/blob/develop/ups/product_deps#L37). Note that if you intend to work on a different commit of one of the repositories, the LArSoft version will change accordingly. 
+
+## Upgrading your LArSoft Version
