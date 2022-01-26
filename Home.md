@@ -79,6 +79,29 @@ mrbsetenv
 
 This will look through the various `ups` and `cmake` files found within any source code in your development area and attempt to set up packages depended upon between the products. If there are any mismatches between versions defined in these, there could be errors and the output of this command will try to let you know that.
 
+## Building 
+Once you've sourced localProducts and ran `mrbsetenv` (after making sure the code you want is in `srcs/`), the build can commence.
+
+### Fresh builds
+With a newly created area or after a "zap" of your build area, you should run the following command
+```
+mrb i -jN [--generator=ninja]
+```
+
+where `N` is the number of cores you'd like to build with. On gpvms, this can be 4. However, build machines are available, and on these, up to 16 cores can be requested to speed up the build. `--generator=ninja` is an optional command that switches `make` with [`ninja`](https://en.wikipedia.org/wiki/Ninja_(build_system)). 
+
+Note that this step performs cmake steps to configure the build, then compiles code, and installs libraries/objects/fcl files/scripts to your localProducts area.
+
+### Recompiling/Reinstalling 
+The previous build option is only necessary with a newly created development area or after wiping out your build area. During normal development, a simple compilation and installation is all that's required. To do this use either of the following commands (depending on if you chose `make` or `ninja` as your build system).
+
+```
+make install -jN
+```
+
+```
+ninja install -jN
+```
 
 ## Upgrading your LArSoft Version
 
