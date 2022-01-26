@@ -63,6 +63,12 @@ mrb g dune_suite
 
 Note, however, that this is generally **not recommended** for normal development. One motivation behind the deprecation of `dunetpc` and the creation of the DUNE suite was to reduce the amount of code that a developer needs to build at once. Instead, it is recommended that developers checkout subsets of the suite.
 
+### Building Subsets of the Suite
+In order to reduce build times, it is possible to build only a subset of the dune suite at a time. This becomes slightly complicated if building more than one product, so the first example will be using a single repository.
+
+#### Building a Single Product
+This case is very simple, and can be achieved by just using `mrb g <product>` to get the product you want in your development area and then building it per the instructions below. Once the build is complete, you should `setup dunesw <version> <qual>` with corresponding versions and qualifiers to load the rest of the packages. 
+
 ## Activating Your Local Development Area
 
 After getting code in your development area, it is time to activate it:
@@ -73,7 +79,6 @@ mrbsetenv
 
 This will look through the various `ups` and `cmake` files found within any source code in your development area and attempt to set up packages depended upon between the products. If there are any mismatches between versions defined in these, there could be errors and the output of this command will try to let you know that.
 
-### Building Subsets of the Suite
 
 ## Upgrading your LArSoft Version
 
