@@ -12,7 +12,7 @@ dunesw is the top of the DUNE software stack as shown below. The rest of the sof
 
 
 ## Quick Start
-DUNE software is packaged with ups. To configure you environment to access the software, source the DUNE setup script, e.g. if cvmfs is available:
+DUNE software is packaged with ups. To configure your environment to access the software, source the DUNE setup script, e.g. if cvmfs is available:
 
 ```source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh```
 
