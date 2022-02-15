@@ -73,7 +73,7 @@ In order to reduce build times, it is possible to build only a subset of the dun
 #### Building a Single Product
 This case is very simple, and can be achieved by just using `mrb g <product>` to get the product you want in your development area and then building it per the instructions below. Once the build is complete, you should `setup dunesw <version> <qual>` with corresponding versions and qualifiers to load the rest of the packages. 
 
-## Activating Your Local Development Area
+## Setting up your environment to build code
 
 After getting code in your development area, it is time to activate it:
 
@@ -107,7 +107,7 @@ make install -jN
 ninja install -jN
 ```
 
-## Running your built code
+## Setting up your environment to run your built code
 
 The dunesw stack is meant to be set up in its entirety in order for software to run.  Global and shared configuration files are in the dunesw product, for example, and plugins that are dynamically loaded may be in products that are not dependent on the ones you have checked out and built.  
 
