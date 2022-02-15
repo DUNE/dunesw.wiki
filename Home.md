@@ -107,6 +107,28 @@ make install -jN
 ninja install -jN
 ```
 
+## Running your built code
+
+The dunesw stack is meant to be set up in its entirety in order for software to run.  Global and shared configuration files are in the dunesw product, for example, and plugins that are dynamically loaded may be in products that are not dependent on the ones you have checked out and built.  
+
+From a fresh login, you must:
+
+```
+source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
+setup dunesw <version> -q <quals>
+source /path/to/larsoft/localProducts_<version>_<qual>/setup
+mrbslp
+```
+
+The version tag of the precompiled products must match the version tag of the product(s) you have built.  The mrbslp command sets up local products and gives you a different environment from what mrbsetenv gives, which is useful for building but some programs may not run with the build environment set.  You can type
+
+```
+ups active
+```
+
+to find out what products you have set up and what their locations are on disk.
+
+
 ## Upgrading your LArSoft Version
 
 ## Troubleshooting
