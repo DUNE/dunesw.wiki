@@ -75,7 +75,7 @@ This case is very simple, and can be achieved by just using `mrb g <product>` to
 
 ## Setting up your environment to build code
 
-After getting code in your development area, it is time to activate it:
+After getting code in your development area, it is time to set up your environment variables to build it
 
 ```
 mrbsetenv
