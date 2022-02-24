@@ -130,7 +130,15 @@ ups active
 
 to find out what products you have set up and what their locations are on disk.
 
-
 ## Upgrading your LArSoft Version
 
+## Contributing code to the GitHub repositories
+
+As of this writing, members of the DUNE orgnanization can push to dunesw and dependent repositories.  We will transition to a pull-request-only model, in which reviewers look at each contribution, iterate with the authors, and merge the pull requests when all parties are satisfied.  DUNE members have already been submitting pull requests and this is encouraged as review helps keep the software in good shape.
+
+For information and links to how to use pull requests in GitHub, see this page in the LArSoft wiki:
+
+https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
+
+(Fermilab Services login required).  It has a description of the CMS bot functionality, which we do not yet use on for DUNE software, but it has the good feature of running the CI tests before submitting pull requests for review.
 ## Troubleshooting
