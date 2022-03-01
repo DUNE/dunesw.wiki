@@ -1,5 +1,9 @@
 When a new LArSoft version is released, it is customary to create a new release of the dune software stack and install these on `cvmfs`.  This consists of 1) updating dunecore's dependence on LArSoft 2) making new tags of the software stack repositories 3) building the new release on the Jenkins 4) distributing on `cmvfs`.
 
+# Before Starting
+Before starting with the releases. It is best practice to update each repository from its remote git repository. Commit any of your own local changes in the repositories, then use the following command to `git pull` from each (starting from within your `srcs` area):
+
+`for i in */; do echo $i; cd $i; git pull; cd ../; done`
 
 # Updating LArSoft Dependence
 In your local LArSoft directory, remove your local products directory and make a new local products directory for the latest version using `mrb newDev -p -v <version> -q <quals>`. I recommend just using e20:prof for the quals.
