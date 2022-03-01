@@ -70,3 +70,18 @@ Then sync the duneutil directory:
 
 `dune-sync dune/duneutil`
 
+Soon after this, the new version of `duneutil` will appear on `cvmfs` and the build for the rest of the suite can be performed. 
+
+###Building the Suite
+When `duneutil` is available, navigate back to Jenkins and select [dunesw-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/dunesw-release-build/) and, within that, "Build with Parameters". Enter in the version and start the build. This should take about 20 minutes.
+
+###Distributing the Suite
+When the suite build is finished, fetch it on a gpvm in a similar way to duneutil:
+
+`source ~/copyFromJenkins -q e20 -q c7 duneutil-release-build`
+
+This will fetch 44 tars (4 for each 11 repo). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above. Log back on to the machine used for syncing and use this handy script to sync all of the directories as such:
+
+`./sync-suite.sh`
+
+The new versions of the suite will soon be available on `cvmfs`.
