@@ -43,13 +43,13 @@ Then, you must push the tag, master, and develop branches. Use the following com
 
 `for i in */; do echo $i; cd $i; git push; git push origin master; git push origin <version>; cd ../; done`
 
-##Building on Jenkins
+## Building on Jenkins
 Now, it's time to build on Jenkins. First, you must build a new release of `duneutil`, distribute that on `cvmfs`, and then a new release of the rest of the suite.
 
-###Building duneutil
+### Building duneutil
 Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and click on [duneutil-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/duneutil-release-build/). Then, select "Build with Parameters" on the sidebar, enter in the newest version of the suite/duneutil and build it. This should take only a minute or so.
 
-###Distributing duneutil
+### Distributing duneutil
 It's time to fetch the duneutil build, and then distribute it on cvmfs. Use the script `copyFromJenkins` as follows on a gpvm (in a `/dune/data/` area) to grab the latest build:
 
 `source ~/copyFromJenkins -q e20 -q c7 duneutil-release-build` 
@@ -72,10 +72,10 @@ Then sync the duneutil directory:
 
 Soon after this, the new version of `duneutil` will appear on `cvmfs` and the build for the rest of the suite can be performed. 
 
-###Building the Suite
+### Building the Suite
 When `duneutil` is available, navigate back to Jenkins and select [dunesw-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/dunesw-release-build/) and, within that, "Build with Parameters". Enter in the version and start the build. This should take about 20 minutes.
 
-###Distributing the Suite
+### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm in a similar way to duneutil:
 
 `source ~/copyFromJenkins -q e20 -q c7 duneutil-release-build`
