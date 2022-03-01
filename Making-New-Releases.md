@@ -11,6 +11,6 @@ In your local LArSoft directory, remove your local products directory and make a
 Then, update the `larsoft` version in `dunecore/ups/product_deps`. 
 
 Additionally, some other dependencies might need to be updated. `duneutil/scripts/list_dependencies.py` can be used (after sourcing local products) to list the dependencies and their current versions. Look through this list and find the latest/newly required versions of each dependency (using `ups list -aK+ <product>`) and update if needed.
-
+ 
 # 
 
