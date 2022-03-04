@@ -1,7 +1,7 @@
 When a new LArSoft version is released, it is customary to create a new release of the dune software stack and install these on `cvmfs`.  This consists of 1) updating dunecore's dependence on LArSoft 2) making new tags of the software stack repositories 3) building the new release on the Jenkins 4) distributing on `cmvfs`.
 
 ## Before Starting
-Before starting with the releases. It is best practice to update each repository from its remote git repository. Commit any of your own local changes in the repositories, then use the following command to `git pull` from each (starting from within your `srcs` area):
+One should have a local release with all packages in the dune software suite. This can be done by typing `mrb g dune_suite` in the `srcs` directory. Before starting with the releases. It is best practice to update each repository from its remote git repository. Commit any of your own local changes in the repositories, then use the following command to `git pull` from each (starting from within your `srcs` area):
 
 `for i in */; do echo $i; cd $i; git pull; cd ../; done`
 
@@ -12,14 +12,22 @@ Then, update the `larsoft` version in `dunecore/ups/product_deps`.
 
 Additionally, some other dependencies might need to be updated. `duneutil/scripts/list_dependencies.py` can be used (after sourcing local products) to list the dependencies and their current versions. Look through this list and find the latest/newly required versions of each dependency (using `ups list -aK+ <product>`) and update if needed.
 
-Run test a build, and commit the changes before moving on.
+Run test a build, and commit the changes before moving on:
+
+`for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done`
 
 ## Making New Tags
 Before building on Jenkins, a tag for each repository is needed, followed updating the versions/dependencies within the suite. The first can be started using the following command from within `srcs`:
 
-`for i in */; do echo $i; cd $i; git flow start release <version>; cd ../; done`
+`for i in */; do echo $i; cd $i; git flow release start <version>; cd ../; done`
 
 Note that the version should be of the form: `vXX_YY_ZZ_dd` where `XX_YY_ZZ` corresponds to the version of LArSoft depended on within `dunecore`, and `dd` denotes the suite release for that version (starting at `00`).
+
+If you get this error `Fatal: Not a gitflow-enabled repo yet. Please run 'git flow init' first.` Do this:
+
+`for i in */; do echo $i; cd $i; git flow init -d; cd ../; done`
+
+This only needs to be done once. 
 
 ### Updating Dependencies Within the Suite
 A script is available in `duneutil` that can be used to update the version numbers defined within CMake and ups/product_deps files. This is invoked with the following command:
@@ -31,11 +39,11 @@ At this point, that's all the changes that are needed. It is a good idea to buil
 ### Finishing Tags
 If the local test build succeeds, it's time to finish the tags. Use the following command from within `srcs` to commit the version number updates:
 
-`for i in */; do echo $i; cd $i; git add -u; git commit -m "Updating version to <version>"; cd ../`
+`for i in */; do echo $i; cd $i; git add -u; git commit -m "Updating version to <version>"; cd ../; done`
 
 Then you can finish the release tags similarly:
 
-`for i in */; do echo $i; cd $i; git flow release finish -m "<version>" cd ../`
+`for i in */; do echo $i; cd $i; git flow release finish -m "<version>" cd ../; done`
 
 Note that `vi` windows will pop up containing automatically generated merge messages. Just `:q` past these. 
 
@@ -80,7 +88,11 @@ When the suite build is finished, fetch it on a gpvm in a similar way to duneuti
 
 `source ~/copyFromJenkins -q e20 -q c7 duneutil-release-build`
 
-This will fetch 44 tars (4 for each 11 repo). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above. Log back on to the machine used for syncing and use this handy script to sync all of the directories as such:
+This will fetch 44 tars (4 for each 11 repo). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
+
+`for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
+
+Log back on to the machine used for syncing and use this handy script to sync all of the directories as such:
 
 `./sync-suite.sh`
 
