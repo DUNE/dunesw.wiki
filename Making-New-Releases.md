@@ -47,7 +47,7 @@ If the local test build succeeds, it's time to finish the tags. Use the followin
 
 Then you can finish the release tags similarly:
 
-`for i in */; do echo $i; cd $i; git flow release finish -m "<version>" cd ../; done`
+`for i in */; do echo $i; cd $i; git flow release finish -m "<version>"; cd ../; done`
 
 Note that `vi` windows will pop up containing automatically generated merge messages. Just `:q` past these. 
 
