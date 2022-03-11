@@ -36,7 +36,7 @@ This only needs to be done once.
 ### Updating Dependencies Within the Suite
 A script is available in `duneutil` that can be used to update the version numbers defined within CMake and ups/product_deps files. This is invoked with the following command:
 
-`./path/to/local/duneutil/fix_deps_cmake.py <version>` where `<version>` matches above.
+`./duneutil/scripts/fix_deps_cmake.py <version>` where `<version>` matches above.
 
 At this point, that's all the changes that are needed. It is a good idea to build locally again before finishing the tagging. Clear the MRB_BUILDDIR, remove the local products directory and get a new one, then build again and watch out for any issues. 
 
