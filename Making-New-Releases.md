@@ -90,7 +90,7 @@ When `duneutil` is available, navigate back to Jenkins and select [dunesw-releas
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm in a similar way to duneutil:
 
-`source ~/copyFromJenkins -q e20 -q c7 duneutil-release-build`
+`source ~/copyFromJenkins -q e20 -q c7 dunesw-release-build`
 
 This will fetch 44 tars (4 for each 11 repo). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
