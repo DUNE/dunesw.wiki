@@ -75,6 +75,9 @@ In order to reduce build times, it is possible to build only a subset of the dun
 #### Building a Single Product
 This case is very simple, and can be achieved by just using `mrb g <product>` to get the product you want in your development area and then building it per the instructions below. Once the build is complete, you should `setup dunesw <version> <qual>` with corresponding versions and qualifiers to load the rest of the packages. 
 
+#### Building Multiple Products
+In this case, a little more care must be taken as a continuous (dependency-wise) subset of the software suite must be built. For example, if you would like to build `protoduneana` and `dunecalib`, `duneprototypes` must also be built because it lies between the two. One should consult the dependency graph to determine which products are necessary and run `mrb g <product>` for each necessary product.
+
 ## Setting up your environment to build code
 
 After getting code in your development area, it is time to set up your environment variables to build it
