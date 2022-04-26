@@ -2,7 +2,7 @@
 
 ## LAr_CI Information
 
-[CI Link in Redmine](https://cdcvs.fnal.gov/redmine/projects/lar_ci/wiki)
+[CI Link in Redmine](https://cdcvs.fnal.gov/redmine/projects/lar_ci/wiki)  which includes a link to the monitoring web page.
 
 ## Update reference files:
 
