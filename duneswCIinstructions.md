@@ -7,6 +7,7 @@
 ## Update reference files:
 
 * setup dunesw
+* setup lar_ci
 * kx509
 * voms-proxy-init -noregen -rfc -voms dune:/dune/Role=Analysis
 * trigger --build-delay 0 --workflow Update_ref_files_DUNESW_wf --version develop
