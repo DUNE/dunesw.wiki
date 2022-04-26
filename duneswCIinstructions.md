@@ -7,9 +7,11 @@
 ## Update reference files:
 
 * setup dunesw
-* setup_fnal_security
-* setup lar_ci
-* trigger --build-delay 0 --cert /tmp/x509up_u<your_uid> --workflow Update_ref_files_DUNESW_wf --version develop
+* kx509
+* voms-proxy-init -noregen -rfc -voms dune:/dune/Role=Analysis
+* trigger --build-delay 0 --workflow Update_ref_files_DUNESW_wf --version develop
+
+Other useful commands:  voms-proxy-info --all
 
 ## How to update memory and CPU range limits
 
