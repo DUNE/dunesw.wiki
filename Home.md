@@ -145,3 +145,7 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 
 (Fermilab Services login required).  It has a description of the CMS bot functionality, which we do not yet use on for DUNE software, but it has the good feature of running the CI tests before submitting pull requests for review.
 ## Troubleshooting
+
+## Maintainers/Admininstrators corner
+
+[[How to Trigger CI builds and Update Reference Files|duneswCIinstructions]]
