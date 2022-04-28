@@ -148,4 +148,6 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 
 ## Maintainers/Admininstrators corner
 
+[[How to Make New Releases|Making-New-Releases]]
+
 [[How to Trigger CI builds and Update Reference Files|duneswCIinstructions]]
