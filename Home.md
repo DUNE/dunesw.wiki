@@ -151,3 +151,28 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 [[How to Make New Releases|Making-New-Releases]]
 
 [[How to Trigger CI builds and Update Reference Files|duneswCIinstructions]]
+
+## Links to All Repositories
+
+[dunecore](https://github.com/DUNE/dunecore)
+
+[duneopdet](https://github.com/DUNE/duneopdet)
+
+[dunesim](https://github.com/DUNE/dunesim)
+
+[dunecalib](https://github.com/DUNE/dunecalib)
+
+[duneprototypes](https://github.com/DUNE/duneprototypes)
+
+[dunedataprep](https://github.com/DUNE/dunedataprep)
+
+[dunereco](https://github.com/DUNE/dunereco)
+
+[duneana](https://github.com/DUNE/duneana)
+
+[duneexamples](https://github.com/DUNE/duneexamples)
+
+[protoduneana](https://github.com/DUNE/protoduneana)
+
+[dunesw](https://github.com/DUNE/dunesw)
+
