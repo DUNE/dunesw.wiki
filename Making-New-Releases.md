@@ -56,47 +56,25 @@ Then, you must push the tag, master, and develop branches. Use the following com
 `for i in */; do echo $i; cd $i; git push; git push origin master; git push origin <version>; cd ../; done`
 
 ## Building on Jenkins
-Now, it's time to build on Jenkins. First, you must build a new release of `duneutil`, distribute that on `cvmfs`, and then a new release of the rest of the suite.
-
-### Building duneutil
-Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and click on [duneutil-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/duneutil-release-build/). Then, select "Build with Parameters" on the sidebar, enter in the newest version of the suite/duneutil and build it. This should take only a minute or so.
-
-### Distributing duneutil
-It's time to fetch the duneutil build, and then distribute it on cvmfs. Use the script `copyFromJenkins` as follows on a gpvm (in a `/dune/data/` area) to grab the latest build:
-
-`source ~/copyFromJenkins -q e20 -q c7 duneutil-release-build` 
-
-This will fetch four tarballs from Jenkins that will need to unpacked and synced to `cvmfs`.
-
-Log on to `dunegpvm01` with the `dune` username. You will be in the products staging area that will be synced with `cvmfs` after unpacking the duneutil tarballs. First unpack these using the following command for each of the four tarballs:
-
-`tar -xf /dune/data/users/<username>/path/to/Release/duneutil-<version>-slf7-x86_64-<qual>.tar.bz2` 
-
-Note that the underscores will be replaced by periods in <version> (i.e. it will be `v09.43.00.00`) and the colons will also be replaced by dashes (i.e. `e20-prof`). 
-
-Once all four are unpacked, it is time to sync with `cmvfs`. From dune@dunegpvm.fnal.gov, you must log on to another machine as follows:
-
-`ssh -l cvmfsdune oasiscfs.fnal.gov`
-
-Then sync the duneutil directory:
-
-`dune-sync dune/duneutil`
-
-Soon after this, the new version of `duneutil` will appear on `cvmfs` and the build for the rest of the suite can be performed. 
+Now, it's time to build on Jenkins. First, you must build the new release of the suite and then distribute that on `cvmfs`.
 
 ### Building the Suite
-When `duneutil` is available, navigate back to Jenkins and select [dunesw-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/dunesw-release-build/) and, within that, "Build with Parameters". Enter in the version and start the build. This should take about 20 minutes.
+Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and select [dunesw-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/dunesw-release-build/) and, within that, "Build with Parameters". Enter in the version and start the build. This should take about 20 minutes.
 
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm in a similar way to duneutil:
 
 `source ~/copyFromJenkins -q e20 -q c7 dunesw-release-build`
 
-This will fetch 44 tars (4 for each 11 repo). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
+This will fetch 48 tars (4 for each 12 repositories). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
 `for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
 
-Log back on to the machine used for syncing and use this handy script to sync all of the directories as such:
+Once all are unpacked, it is time to sync with `cmvfs`. From dune@dunegpvm.fnal.gov, you must log on to another machine as follows:
+
+`ssh -l cvmfsdune oasiscfs.fnal.gov`
+
+Use this handy script to sync all of the directories as such:
 
 `./sync-suite.sh`
 
