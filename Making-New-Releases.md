@@ -86,7 +86,7 @@ Now, it's time to build on Jenkins. First, you must build the new release of the
 Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and select [dunesw-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/dunesw-release-build/) and, within that, "Build with Parameters". Enter in the version and start the build. This should take about 20 minutes.
 
 ### Distributing the Suite
-When the suite build is finished, fetch it on a gpvm in a similar way to duneutil:
+When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
 
 `source ~/copyFromJenkins -q e20 -q c7 dunesw-release-build`
 
