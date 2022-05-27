@@ -20,8 +20,20 @@ Run test a build, and commit the changes before moving on:
 
 `for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done`
 
-## Viewing CI Tests
+## Running CI Tests
 A crucial part of making releases is checking that the CI tests succeed. The DUNE CI tests can be found [here](https://dbweb8.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index). 
+
+To start a CI test, run the following setup commands
+<pre>
+source /cvmfs/fermilab.opensciencegrid.org/products/common/etc/setups.sh
+setup lar_ci
+export CI_CERT=/tmp/ci_cert.pem; kx509 -o ${CI_CERT}
+</pre>
+
+Then run this command to trigger the tests
+<pre>
+for i in e20 c7; do for j in prof debug; do trigger --cert ${CI_CERT} --build-delay 0 --version develop --force-platform slf7 --quals "${i}:${j}" --workflow duneswstandalone_wf --jobname dune_ci; done; done
+</pre>
 
 Before beginning to make new tags, it's important to check that the software builds correctly and the CI tests succeed. If the build fails, click on the red 'X' under the "Build" header, then click on the log. Check the issue and contact any relevant developers. 
 
