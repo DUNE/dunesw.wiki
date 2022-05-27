@@ -16,9 +16,13 @@ Then, update the `larsoft` version in `dunecore/ups/product_deps`.
 
 Additionally, some other dependencies might need to be updated. `duneutil/scripts/list_dependencies.py` can be used (after sourcing local products) to list the dependencies and their current versions. Look through this list and find the latest/newly required versions of each dependency (using `ups list -aK+ <product>`) and update if needed.
 
-Run test a build, and commit the changes before moving on:
+Run a local test a build, and commit the changes before moving on:
 
 `for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done`
+## Push Updated Depdendencies
+Now that the larsoft version has been updated and major patches/pull requests/commits for this release have been built locally, it is time to push all these changes to the remote repository before testing the rest of the builds using the CI test framework. Go ahead and push these changes (from within the srcs dir)
+
+`for i in */; do echo $i; cd $i; git push; cd ../; done`
 
 ## Running CI Tests
 A crucial part of making releases is checking that the CI tests succeed. The DUNE CI tests can be found [here](https://dbweb8.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index). 
