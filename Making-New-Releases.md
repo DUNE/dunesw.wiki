@@ -20,6 +20,14 @@ Run test a build, and commit the changes before moving on:
 
 `for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done`
 
+## Viewing CI Tests
+A crucial part of making releases is checking that the CI tests succeed. The DUNE CI tests can be found [here](https://dbweb8.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index). 
+
+Before beginning to make new tags, it's important to check that the software builds correctly and the CI tests succeed. If the build fails, click on the red 'X' under the "Build" header, then click on the log. Check the issue and contact any relevant developers. 
+
+The important CI test to check is the e20:prof version. If all e20:prof tests pass, no investigation is needed. Some can issue a warning, however, if the CPU or memory usage is even slightly outside the stated limits. If they're close enough, there's no real issue. If a suspiciously low CPU usage is shown, this is evident of a failure.
+
+
 ## Making New Tags
 Before building on Jenkins, a tag for each repository is needed, followed updating the versions/dependencies within the suite. The first can be started using the following command from within `srcs`:
 
