@@ -179,6 +179,8 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 
 [protoduneana](https://github.com/DUNE/protoduneana)
 
+[duneutil](https://github.com/DUNE/duneutil)
+
 [dunesw](https://github.com/DUNE/dunesw)
 
 <pre>dunetpc directory     repository in the split structure:
