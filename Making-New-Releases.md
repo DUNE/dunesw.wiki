@@ -41,7 +41,7 @@ for i in e20 c7; do for j in prof debug; do trigger --cert ${CI_CERT} --build-de
 
 Before beginning to make new tags, it's important to check that the software builds correctly and the CI tests succeed. If the build fails, click on the red 'X' under the "Build" header, then click on the log. Check the issue and contact any relevant developers. 
 
-The important CI test to check is the e20:prof version. If all e20:prof tests pass, no investigation is needed. Some can issue a warning, however, if the CPU or memory usage is even slightly outside the stated limits. If they're close enough, there's no real issue. If a suspiciously low CPU usage is shown, this is evident of a failure.
+The important CI test to check is the e20:prof version. If all e20:prof tests pass, no investigation is needed. Some can issue a warning, however, if the CPU or memory usage is even slightly outside the stated limits. If they're close enough, there's no real issue. If a suspiciously low CPU usage is shown, this is evidence of a failure.
 
 
 ## Making New Tags
