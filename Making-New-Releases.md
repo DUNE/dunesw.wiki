@@ -62,7 +62,7 @@ A script is available in `duneutil` that can be used to update the version numbe
 
 `./duneutil/scripts/fix_deps_cmake.py <version>` where `<version>` matches above.
 
-At this point, that's all the changes that are needed. It is a good idea to build locally again before finishing the tagging. Clear the MRB_BUILDDIR, remove the local products directory and get a new one, then build again and watch out for any issues. 
+At this point, that's all the changes that are needed. It is a good idea to build locally again before finishing the tagging. Clear the MRB_BUILDDIR, remove the local products directory and get a new one, (these two operations can be done with the command `mrb zd`) then build again and watch out for any issues. 
 
 ### Finishing Tags
 If the local test build succeeds, it's time to finish the tags. Use the following command from within `srcs` to commit the version number updates:
