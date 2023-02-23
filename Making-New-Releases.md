@@ -102,4 +102,14 @@ Use this handy script to sync all of the directories as such:
 
 `./sync-suite.sh`
 
-The new versions of the suite will soon be available on `cvmfs`.
+The new versions of the suite will soon be available on `cvmfs` (around half an hour should be good enough).
+
+Also upload the tarfiles and manifests to the SciSoft web server.  In the directory containing the 48 tars and nothing else:
+
+`copyToSciSoft *.bz2`
+
+and
+
+`copyToSciSoft *.txt`
+
+If you have other things in that directory, use more specific wildcards, such as those containing the version tag.
