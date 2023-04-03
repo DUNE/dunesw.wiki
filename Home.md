@@ -183,6 +183,10 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 
 [dunesw](https://github.com/DUNE/dunesw)
 
+This one's not part of dune_suite (yet) but it's a dependency:
+
+[duneanaobj](https://github.com/DUNE/duneanaobj)
+
 <pre>dunetpc directory     repository in the split structure:
  
 3x1x1dp               duneprototypes
