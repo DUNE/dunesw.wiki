@@ -88,9 +88,9 @@ Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and sel
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
 
-`source /path/to/duneutil/scripts/copyFromJenkins -q e20 -q c7 dunesw-release-build`
+`source /path/to/duneutil/scripts/copyFromJenkins -q e20 -q c7 -q e26 -q c14 dunesw-release-build`
 
-This will fetch 48 tars (4 for each 12 repositories). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
+This will fetch 96 tars (8 for each 12 repositories). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
 `for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
 
