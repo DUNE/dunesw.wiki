@@ -36,12 +36,12 @@ export CI_CERT=/tmp/ci_cert.pem; kx509 -o ${CI_CERT}
 
 Then run this command to trigger the tests
 <pre>
-for i in e20 c7; do for j in prof debug; do trigger --cert ${CI_CERT} --build-delay 0 --version develop --force-platform slf7 --quals "${i}:${j}" --workflow duneswstandalone_wf --jobname dune_ci; done; done
+for i in e26 c14; do for j in prof debug; do trigger --cert ${CI_CERT} --build-delay 0 --version develop --force-platform slf7 --quals "${i}:${j}" --workflow duneswstandalone_wf --jobname dune_ci; done; done
 </pre>
 
 Before beginning to make new tags, it's important to check that the software builds correctly and the CI tests succeed. If the build fails, click on the red 'X' under the "Build" header, then click on the log. Check the issue and contact any relevant developers. 
 
-The important CI test to check is the e20:prof version. If all e20:prof tests pass, no investigation is needed. Some can issue a warning, however, if the CPU or memory usage is even slightly outside the stated limits. If they're close enough, there's no real issue. If a suspiciously low CPU usage is shown, this is evidence of a failure.
+The important CI test to check is the e26:prof version. If all e26:prof tests pass, no investigation is needed. Some can issue a warning, however, if the CPU or memory usage is even slightly outside the stated limits. If they're close enough, there's no real issue. If a suspiciously low CPU usage is shown, this is evidence of a failure.
 
 
 ## Making New Tags
@@ -88,7 +88,7 @@ Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and sel
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
 
-`source /path/to/duneutil/scripts/copyFromJenkins -q e20 -q c7 -q e26 -q c14 dunesw-release-build`
+`source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build`
 
 This will fetch 96 tars (8 for each 12 repositories). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
