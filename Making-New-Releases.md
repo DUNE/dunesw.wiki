@@ -90,7 +90,7 @@ When the suite build is finished, fetch it on a gpvm using this [script](https:/
 
 `source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build`
 
-This will fetch 96 tars (8 for each 12 repositories). Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
+This will fetch 48 tars (8 for each of 12 repositories) and 12 text files containing manifests.  Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
 `for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
 
