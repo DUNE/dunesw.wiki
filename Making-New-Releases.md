@@ -1,6 +1,19 @@
 When a new LArSoft version is released, it is customary to create a new release of the dune software stack and install these on `cvmfs`.  This consists of 1) updating dunecore's dependence on LArSoft 2) making new tags of the software stack repositories 3) building the new release on the Jenkins 4) distributing on `cmvfs`.
 
 ## Before Starting
+
+###Testing Pull Requests on Jenkins
+
+Tip on testing the build of the DUNE software stack on Jenkins with a pull request:  Add a comment in the PR conversation
+
+`trigger build with DUNE/[repo]#PRNUMBER`
+
+and you can do multiple PRs with that i.e. 
+
+`trigger build with DUNE/dunesw#73 DUNE/dunereco#58 (numbers are made up)`
+
+### Set up your local test release
+
 One should have a local release with all packages in the dune software suite. This can be done by typing `mrb g dune_suite` in the `srcs` directory. Before starting with the releases, it is best practice to update each repository from its remote git repository. Commit any of your own local changes in the repositories and merge into your local develop branch if needed, then use the following command to `git pull` from each (starting from within your `srcs` area):
 
 `for i in */; do echo $i; cd $i; git pull; cd ../; done`
