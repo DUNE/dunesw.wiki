@@ -2,7 +2,7 @@ When a new LArSoft version is released, it is customary to create a new release 
 
 ## Before Starting
 
-###Testing Pull Requests on Jenkins
+### Testing Pull Requests on Jenkins
 
 Tip on testing the build of the DUNE software stack on Jenkins with a pull request:  Add a comment in the PR conversation
 
