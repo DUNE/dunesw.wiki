@@ -23,7 +23,7 @@ You'll also want to update the master branch, as this is updated during the rele
 `for i in */; do echo $i; cd $i; git fetch origin master:master; cd ../; done`
 
 ## Updating LArSoft Dependence
-In your local LArSoft directory, remove your local products directory and make a new local products directory for the latest version using `mrb newDev -p -v <version> -q <quals>`. I recommend just using e20:prof for the quals.
+In your local LArSoft directory, remove your local products directory and make a new local products directory for the latest version using `mrb newDev -p -v <version> -q <quals>`. I recommend just using e26:prof for the quals.
 
 Then, update the `larsoft` version in `dunecore/ups/product_deps`.
 
