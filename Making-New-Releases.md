@@ -101,7 +101,9 @@ Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and sel
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
 
-`source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build`
+`source /path/to/duneutil/scripts/copyFromJenkins -m ALMA9.3 -q e26 -q c14 dunesw-release-build`
+
+(this needs a lightly modified copyFromJenkins script to understand ALMA9.3)
 
 This will fetch 48 tars (8 for each of 12 repositories) and 12 text files containing manifests.  Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
