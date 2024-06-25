@@ -113,6 +113,8 @@ Once all are unpacked, it is time to sync with `cmvfs`. From dune@dunegpvm.fnal.
 
 `ssh -l cvmfsdune oasiscfs.fnal.gov`
 
+As of June 25, 2024, the node oasiscfs05.fnal.gov is running under Alma Linux 9.
+
 Use this handy script to sync all of the directories as such:
 
 `./sync-suite.sh`
