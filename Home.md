@@ -155,7 +155,7 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 [[How to Trigger CI builds and Update Reference Files|duneswCIinstructions]]
 
 ## Link to all open PRs in dune suite
-[All PRs](https://github.com/pulls?q=is%3Aopen+is%3Apr+repo%3ADUNE%2Fduneopdet+repo%3ADUNE%2Fdunecore+repo%3ADUNE%2Fdunesw+repo%3ADUNE%2Fduneana+repo%3ADUNE%2Fduneutil+repo%3ADUNE%2Fdunereco+repo%3ADUNE%2Fprotoduneana+repo%3ADUNE%2Fdunesim+repo%3ADUNE%2Fdunecalib+repo%3ADUNE%2Fduneprototypes+repo%3ADUNE%2Fdunedataprep+repo%3ADUNE%2Fduneexamples+++archived%3Afalse+)
+[All PRs](https://github.com/pulls?q=is%3Aopen+is%3Apr+repo%3ADUNE%2Fduneopdet+repo%3ADUNE%2Fdunecore+repo%3ADUNE%2Fdunesw+repo%3ADUNE%2Fduneana+repo%3ADUNE%2Fdunetrigger+repo%3ADUNE%2Fduneutil+repo%3ADUNE%2Fdunereco+repo%3ADUNE%2Fprotoduneana+repo%3ADUNE%2Fdunesim+repo%3ADUNE%2Fdunecalib+repo%3ADUNE%2Fduneprototypes+repo%3ADUNE%2Fdunedataprep+repo%3ADUNE%2Fduneexamples+++archived%3Afalse+)
 
 ## Links to All Repositories
 
@@ -174,6 +174,8 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 [dunereco](https://github.com/DUNE/dunereco)
 
 [duneana](https://github.com/DUNE/duneana)
+
+[dunetrigger](https://github.com/DUNE/dunetrigger)
 
 [duneexamples](https://github.com/DUNE/duneexamples)
 
