@@ -109,7 +109,7 @@ This will fetch 48 tars (8 for each of 12 repositories) and 12 text files contai
 
 `for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
 
-Once all are unpacked, it is time to sync with `cmvfs`. From dune@dunegpvm.fnal.gov, you must log on to another machine as follows:
+Once all are unpacked, it is time to sync with `cmvfs`. You must then log on to another machine as follows:
 
 `ssh -l cvmfsdune oasiscfs.fnal.gov`
 
