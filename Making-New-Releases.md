@@ -105,7 +105,7 @@ When the suite build is finished, fetch it on a gpvm using this [script](https:/
 
 (this needs a lightly modified copyFromJenkins script to understand ALMA9.3)
 
-This will fetch 48 tars (8 for each of 12 repositories) and 12 text files containing manifests.  Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
+This will fetch 52 tarballs (4 for each of 13 repositories) and four text files containing manifests.  Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
 `for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
 
@@ -113,7 +113,7 @@ Once all are unpacked, it is time to sync with `cmvfs`. You must then log on to 
 
 `ssh -l cvmfsdune oasiscfs.fnal.gov`
 
-As of June 25, 2024, the node oasiscfs05.fnal.gov is running under Alma Linux 9.
+As of June 25, 2024, the node oasiscfs.fnal.gov is running under Alma Linux 9.
 
 Use this handy script to sync all of the directories as such:
 
