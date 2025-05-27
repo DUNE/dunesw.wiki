@@ -46,6 +46,7 @@ source /cvmfs/fermilab.opensciencegrid.org/products/common/etc/setups.sh
 setup lar_ci
 export CI_CERT=/tmp/ci_cert.pem; kx509 -o ${CI_CERT}
 </pre>
+Go look at the duneci account on one of the dunegpvms, and follow the instruction 'README_test3' under the CI directory.
 
 Then run this command to trigger the tests
 <pre>
