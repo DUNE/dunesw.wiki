@@ -40,9 +40,10 @@
     cd $MRB_BUILDDIR
     mrbsetenv
 
-    # build the software stack.  Use -j<n> where n is the number of cores on the machine.
+    # build the software stack.  Use -j<n> where n is the number of threads on the machine.
     # using <n> too large (such as 16 on a dunegpvm machine), will run the computer out of memory
-    # the dune build nodes have 16 cores and enough memory to run the build with -j16
+    # without increasing the speed of the build.  Use lscpu or cat /proc/cpuinfo to find out how
+    # many CPUs (threads, really) a computer has.
 
     mrb i -j16
 
