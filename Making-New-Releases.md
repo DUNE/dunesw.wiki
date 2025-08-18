@@ -102,7 +102,7 @@ Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and sel
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
 
-`source /path/to/duneutil/scripts/copyFromJenkins -m AlmaLinux-9.5 -q e26 -q c14 dunesw-release-build`
+`source /path/to/duneutil/scripts/copyFromJenkins -m ALMA9 -q e26 -q c14 dunesw-release-build`
 
 (this needs a lightly modified copyFromJenkins script to understand ALMA9.3)
 
