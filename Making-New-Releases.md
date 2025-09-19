@@ -110,7 +110,7 @@ This will fetch 52 tarballs (4 for each of 13 repositories) and four text files 
 
 `for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
 
-Once all are unpacked, it is time to sync with `cmvfs`. You must then log on to another machine as follows:
+Once all are unpacked, it is time to sync with `cvmfs`. You must then log on to another machine as follows:
 
 `ssh -l cvmfsdune oasiscfs.fnal.gov`
 
