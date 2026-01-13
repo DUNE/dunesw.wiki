@@ -8,3 +8,7 @@ as the compiler.
 
 ![](https://github.com/tomjunk/split_dunetpc/blob/main/dependency_graphs/dunesw_v09_54_00d00_e20_prof_graph.png)
 [PDF](https://github.com/tomjunk/split_dunetpc/blob/main/dependency_graphs/dunesw_v09_54_00d00_e20_prof_graph.pdf)
+
+A newer graph is available here:
+
+[PDF of the Full Dependency Tree for dunesw v10_16_00d00](https://github.com/tomjunk/split_dunetpc/blob/main/dependency_graphs/dunesw_v10_16_00d00_e26_prof_graph.pdf)
