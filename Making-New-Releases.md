@@ -38,24 +38,48 @@ Now that the larsoft version has been updated and major patches/pull requests/co
 `for i in */; do echo $i; cd $i; git push; cd ../; done`
 
 ## Running CI Tests
-A crucial part of making releases is checking that the CI tests succeed. The DUNE CI tests can be found [here](https://dbweb8.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index). 
+A crucial step in the release process is ensuring that the Continuous Integration (CI) tests succeed. All builds must be verified and tests passed before creating new tags.
 
-To start a CI test, run the following setup commands
-<pre>
-source /cvmfs/fermilab.opensciencegrid.org/products/common/etc/setups.sh
-setup lar_ci
-export CI_CERT=/tmp/ci_cert.pem; kx509 -o ${CI_CERT}
-</pre>
-As the kx509 now no longer used, there will be issue with kx509. Go look at the duneci@dunegpvm[01-15].fnal.gov, and follow the instruction 'README_test3' under the $HOME/CI/ directory.
+Quick Links
+* **[DUNE CI Web Monitoring Page](https://cdcvs.fnal.gov/redmine/projects/dune-ci/wiki/WebMonitoring)
+---
+### Step 1: Environment Setup
+Connect to **`dunegpvm[01-16].fnal.gov`** as the **`duneci`** account and run the setup script:
 
-Then run this command to trigger the tests
-<pre>
-for i in e26 c14; do for j in prof debug; do trigger --cert ${CI_CERT} --build-delay 0 --version develop --force-platform slf7 --quals "${i}:${j}" --workflow duneswstandalone_wf --jobname dune_ci; done; done
-</pre>
+```bash
+# Setup the CI environment
+source /exp/dune/app/users/vito/CI/setup_ci.sh
+```
 
-Before beginning to make new tags, it's important to check that the software builds correctly and the CI tests succeed. If the build fails, click on the red 'X' under the "Build" header, then click on the log. Check the issue and contact any relevant developers. 
+### Step 2: Trigger CI Tests
+Run the following loop command to trigger tests for both `e26` and `c14` (in both `prof` and `debug` modes):
+```bash
+for i in e26 c14; do 
+    for j in prof debug; do 
+        trigger_token_3 --build-delay 0 \
+                        --token -i dune \
+                        --role ci \
+                        --version develop \
+                        --force-platform slf7 \
+                        --quals "${i}:${j}" \
+                        --jobname dune_ci; \
+                        --workflow duneswstandalone_wf
 
-The important CI test to check is the e26:prof version. If all e26:prof tests pass, no investigation is needed. Some can issue a warning, however, if the CPU or memory usage is even slightly outside the stated limits. If they're close enough, there's no real issue. If a suspiciously low CPU usage is shown, this is evidence of a failure.
+    done; 
+done
+```
+
+### Step 3: Result Analysis & Troubleshooting
+Monitor the results on the dashboard and follow these guidelines:
+| Status | Condition | Action Required |
+| :--- | :--- | :--- |
+| **Success (Green)** | All tests pass | **No action needed.** Proceed with the release. |
+| **Build Fail (Red X)** | Compilation/Build failure | Click the **'X'**, check the log, and contact relevant developers. |
+| **Warning (Yellow)** | CPU/Memory slightly over limits | **Safe to ignore** if the values are close to limits. |
+| **Suspicious** | Abnormally low CPU usage | **Investigate.** This is evidence of a logic or process failure. |
+
+> [!IMPORTANT]
+> **Priority Check:** The **`e26:prof`** version is the most critical. If all `e26:prof` tests pass, you may proceed even if other versions show minor warnings.
 
 
 ## Making New Tags
