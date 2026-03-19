@@ -41,7 +41,7 @@ Now that the larsoft version has been updated and major patches/pull requests/co
 A crucial step in the release process is ensuring that the Continuous Integration (CI) tests succeed. All builds must be verified and tests passed before creating new tags.
 
 Quick Links
-* **[DUNE CI Web Monitoring Page](https://cdcvs.fnal.gov/redmine/projects/dune-ci/wiki/WebMonitoring)
+* **[DUNE CI Web Monitoring Page](https://dbweb1.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index)
 ---
 ### Step 1: Environment Setup
 Connect to **`dunegpvm[01-16].fnal.gov`** as the **`duneci`** account and run the setup script:
