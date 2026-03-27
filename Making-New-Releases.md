@@ -62,7 +62,7 @@ for i in e26 c14; do
                         --version develop \
                         --force-platform slf7 \
                         --quals "${i}:${j}" \
-                        --jobname dune_ci; \
+                        --jobname dune_ci \
                         --workflow duneswstandalone_wf
 
     done; 
