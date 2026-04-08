@@ -16,14 +16,24 @@ and you can do multiple PRs with that i.e.
 
 One should have a local release with all packages in the dune software suite. This can be done by typing `mrb g dune_suite` in the `srcs` directory. Before starting with the releases, it is best practice to update each repository from its remote git repository. Commit any of your own local changes in the repositories and merge into your local develop branch if needed, then use the following command to `git pull` from each (starting from within your `srcs` area):
 
-`for i in */; do echo $i; cd $i; git pull; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git pull; cd ../; done
+```
 
 You'll also want to update the master branch, as this is updated during the release flow. If others have made new releases, you'll need this history in your local repos.
 
-`for i in */; do echo $i; cd $i; git fetch origin master:master; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git fetch origin master:master; cd ../; done
+```
 
 ## Updating LArSoft Dependence
-In your local LArSoft directory, remove your local products directory and make a new local products directory for the latest version using `mrb newDev -p -v <version> -q <quals>`. I recommend just using e26:prof for the quals.
+In your local LArSoft directory, remove your local products directory and make a new local products directory for the latest version using 
+
+```sh
+mrb newDev -p -v <version> -q <quals>
+```
+
+We recommend just using `e26:prof` for the quals.
 
 Then, update the `larsoft` version in `dunecore/ups/product_deps`.
 
@@ -31,17 +41,21 @@ Additionally, some other dependencies might need to be updated. `duneutil/script
 
 Run a local test a build, and commit the changes before moving on:
 
-`for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done
+```
 ## Push Updated Depdendencies
 Now that the larsoft version has been updated and major patches/pull requests/commits for this release have been built locally, it is time to push all these changes to the remote repository before testing the rest of the builds using the CI test framework. Go ahead and push these changes (from within the srcs dir)
 
-`for i in */; do echo $i; cd $i; git push; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git push; cd ../; done
+```
 
 ## Running CI Tests
 A crucial step in the release process is ensuring that the Continuous Integration (CI) tests succeed. All builds must be verified and tests passed before creating new tags.
 
 Quick Links
-* **[DUNE CI Web Monitoring Page](https://dbweb1.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index)
+* **[DUNE CI Web Monitoring Page](https://dbweb1.fnal.gov:8443/LarCI/app/ns:dune/view_builds/index)**
 ---
 ### Step 1: Environment Setup
 Connect to **`dunegpvm[01-16].fnal.gov`** as the **`duneci`** account and run the setup script:
@@ -85,37 +99,50 @@ Monitor the results on the dashboard and follow these guidelines:
 ## Making New Tags
 Before building on Jenkins, a tag for each repository is needed, followed updating the versions/dependencies within the suite. The first can be started using the following command from within `srcs`:
 
-`for i in */; do echo $i; cd $i; git flow release start <version>; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git flow release start <version>; cd ../; done
+```
 
 Note that the version should be of the form: `vXX_YY_ZZdDD` where `XX_YY_ZZ` corresponds to the version of LArSoft depended on within `dunecore`, and `DD` denotes the suite release for that version (starting at `00`).
 
 If you get this error `Fatal: Not a gitflow-enabled repo yet. Please run 'git flow init' first.` Do this:
 
-`for i in */; do echo $i; cd $i; git flow init -d; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git flow init -d; cd ../; done
+```
 
 This only needs to be done once. 
 
 ### Updating Dependencies Within the Suite
 A script is available in `duneutil` that can be used to update the version numbers defined within CMake and ups/product_deps files. This is invoked with the following command:
 
-`./duneutil/scripts/fix_deps_cmake.py <version>` where `<version>` matches above.
+```sh
+./duneutil/scripts/fix_deps_cmake.py <version>
+```
+where `<version>` matches above.
 
 At this point, that's all the changes that are needed. It is a good idea to build locally again before finishing the tagging. Clear the MRB_BUILDDIR, remove the local products directory and get a new one, (these two operations can be done with the command `mrb zd`) then build again and watch out for any issues. 
 
 ### Finishing Tags
 If the local test build succeeds, it's time to finish the tags. Use the following command from within `srcs` to commit the version number updates:
 
-`for i in */; do echo $i; cd $i; git add -u; git commit -m "Updating version to <version>"; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git add -u; git commit -m "Updating version to <version>"; cd ../; done
+```
 
 Then you can finish the release tags similarly:
 
-`for i in */; do echo $i; cd $i; git flow release finish -m "<version>"; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git flow release finish -m "<version>"; cd ../; done
+```
 
 Note that `vi` windows will pop up containing automatically generated merge messages. Just `:q` past these. 
 
 Then, you must push the tag, master, and develop branches. Use the following command:
 
-`for i in */; do echo $i; cd $i; git push; git push origin master; git push origin <version>; cd ../; done`
+```sh
+for i in */; do echo $i; cd $i; git push; git push origin master; git push origin <version>; cd ../; done
+```
 
 ## Building on Jenkins
 Now, it's time to build on Jenkins. First, you must build the new release of the suite and then distribute that on `cvmfs`.
@@ -126,32 +153,44 @@ Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and sel
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
 
-`source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build`
+```sh
+source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build
+```
 
 (this needs a lightly modified copyFromJenkins script to understand ALMA9.3 -- we used to need -m ALMA9 but no longer as of Nov 2025)
 
 This will fetch 52 tarballs (4 for each of 13 repositories) and four text files containing manifests.  Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
-`for i in /path/to/tarballs/*bz2; do tar -xf $i; done`
+```sh
+for i in /path/to/tarballs/*bz2; do tar -xf $i; done
+```
 
 Once all are unpacked, it is time to sync with `cvmfs`. You must then log on to another machine as follows:
 
-`ssh -l cvmfsdune oasiscfs.fnal.gov`
+```sh
+ssh -l cvmfsdune oasiscfs.fnal.gov
+```
 
 As of June 25, 2024, the node oasiscfs.fnal.gov is running under Alma Linux 9.
 
 Use this handy script to sync all of the directories as such:
 
-`./sync-suite.sh`
+```sh
+./sync-suite.sh
+```
 
 The new versions of the suite will soon be available on `cvmfs` (around half an hour should be good enough).
 
 Also upload the tarfiles and manifests to the SciSoft web server.  In the directory containing the 48 tars and nothing else:
 
-`copyToSciSoft *.bz2`
+```sh
+copyToSciSoft *.bz2
+```
 
 and
 
-`copyToSciSoft *.txt`
+```sh
+copyToSciSoft *.txt
+```
 
 If you have other things in that directory, use more specific wildcards, such as those containing the version tag.
