@@ -44,7 +44,7 @@ Run a local test a build, and commit the changes before moving on:
 ```sh
 for i in */; do echo $i; cd $i; git commit -a -m 'Update dependencies.'; cd ../; done
 ```
-## Push Updated Depdendencies
+## Push Updated Dependencies
 Now that the larsoft version has been updated and major patches/pull requests/commits for this release have been built locally, it is time to push all these changes to the remote repository before testing the rest of the builds using the CI test framework. Go ahead and push these changes (from within the srcs dir)
 
 ```sh
