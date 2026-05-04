@@ -30,8 +30,10 @@ for i in */; do echo $i; cd $i; git fetch origin master:master; cd ../; done
 In your local LArSoft directory, remove your local products directory and make a new local products directory for the latest version using 
 
 ```sh
-mrb newDev -p -v <version> -q <quals>
+mrb newDev -p -v <lversion> -q <quals>
 ```
+
+Where <lversion> is LArSoft version in the format vXX_YY_ZZ.
 
 We recommend just using `e26:prof` for the quals.
 
@@ -100,10 +102,10 @@ Monitor the results on the dashboard and follow these guidelines:
 Before building on Jenkins, a tag for each repository is needed, followed updating the versions/dependencies within the suite. The first can be started using the following command from within `srcs`:
 
 ```sh
-for i in */; do echo $i; cd $i; git flow release start <version>; cd ../; done
+for i in */; do echo $i; cd $i; git flow release start <dversion>; cd ../; done
 ```
 
-Note that the version should be of the form: `vXX_YY_ZZdDD` where `XX_YY_ZZ` corresponds to the version of LArSoft depended on within `dunecore`, and `DD` denotes the suite release for that version (starting at `00`).
+Note that the <dversion> should be of the form: `vXX_YY_ZZdDD` where `XX_YY_ZZ` corresponds to the version of LArSoft depended on within `dunecore`, and `DD` denotes the suite release for that version (starting at `00`).
 
 If you get this error `Fatal: Not a gitflow-enabled repo yet. Please run 'git flow init' first.` Do this:
 
@@ -117,9 +119,9 @@ This only needs to be done once.
 A script is available in `duneutil` that can be used to update the version numbers defined within CMake and ups/product_deps files. This is invoked with the following command:
 
 ```sh
-./duneutil/scripts/fix_deps_cmake.py <version>
+./duneutil/scripts/fix_deps_cmake.py <dversion>
 ```
-where `<version>` matches above.
+where `<dversion>` matches above.
 
 At this point, that's all the changes that are needed. It is a good idea to build locally again before finishing the tagging. Clear the MRB_BUILDDIR, remove the local products directory and get a new one, (these two operations can be done with the command `mrb zd`) then build again and watch out for any issues. 
 
@@ -127,13 +129,13 @@ At this point, that's all the changes that are needed. It is a good idea to buil
 If the local test build succeeds, it's time to finish the tags. Use the following command from within `srcs` to commit the version number updates:
 
 ```sh
-for i in */; do echo $i; cd $i; git add -u; git commit -m "Updating version to <version>"; cd ../; done
+for i in */; do echo $i; cd $i; git add -u; git commit -m "Updating version to <dversion>"; cd ../; done
 ```
 
 Then you can finish the release tags similarly:
 
 ```sh
-for i in */; do echo $i; cd $i; git flow release finish -m "<version>"; cd ../; done
+for i in */; do echo $i; cd $i; git flow release finish -m "<dversion>"; cd ../; done
 ```
 
 Note that `vi` windows will pop up containing automatically generated merge messages. Just `:q` past these. 
@@ -141,7 +143,7 @@ Note that `vi` windows will pop up containing automatically generated merge mess
 Then, you must push the tag, master, and develop branches. Use the following command:
 
 ```sh
-for i in */; do echo $i; cd $i; git push; git push origin master; git push origin <version>; cd ../; done
+for i in */; do echo $i; cd $i; git push; git push origin master; git push origin <dversion>; cd ../; done
 ```
 
 ## Building on Jenkins
