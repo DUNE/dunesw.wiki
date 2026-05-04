@@ -33,7 +33,7 @@ In your local LArSoft directory, remove your local products directory and make a
 mrb newDev -p -v <lversion> -q <quals>
 ```
 
-Where <lversion> is LArSoft version in the format vXX_YY_ZZ.
+Where \<lversion\> is LArSoft version in the format vXX_YY_ZZ.
 
 We recommend just using `e26:prof` for the quals.
 
@@ -105,7 +105,7 @@ Before building on Jenkins, a tag for each repository is needed, followed updati
 for i in */; do echo $i; cd $i; git flow release start <dversion>; cd ../; done
 ```
 
-Note that the <dversion> should be of the form: `vXX_YY_ZZdDD` where `XX_YY_ZZ` corresponds to the version of LArSoft depended on within `dunecore`, and `DD` denotes the suite release for that version (starting at `00`).
+Note that the \<dversion\> should be of the form: `vXX_YY_ZZdDD` where `XX_YY_ZZ` corresponds to the version of LArSoft depended on within `dunecore`, and `DD` denotes the suite release for that version (starting at `00`).
 
 If you get this error `Fatal: Not a gitflow-enabled repo yet. Please run 'git flow init' first.` Do this:
 
