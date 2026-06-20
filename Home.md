@@ -156,7 +156,9 @@ https://cdcvs.fnal.gov/redmine/projects/larsoft/wiki/Working_with_Github
 [[How to Trigger CI builds and Update Reference Files|duneswCIinstructions]]
 
 ## Link to all open PRs in dune suite
-[All PRs](https://github.com/pulls?q=is%3Aopen+is%3Apr+%28repo%3ADUNE%2Fduneopdet+OR+repo%3ADUNE%2Fdunecore+OR+repo%3ADUNE%2Fdunesw+OR+repo%3ADUNE%2Fduneana+OR+repo%3ADUNE%2Fdunetrigger+OR+repo%3ADUNE%2Fduneutil+OR+repo%3ADUNE%2Fdunereco+OR+repo%3ADUNE%2Fprotoduneana+OR+repo%3ADUNE%2Fdunesim+OR+repo%3ADUNE%2Fdunecalib+OR+repo%3ADUNE%2Fduneprototypes+OR+repo%3ADUNE%2Fdunedataprep+OR+repo%3ADUNE%2Fduneexamples+OR+repo%3ADUNE%2Fduneanaobj%29+archived%3Afalse)
+[Open PRs](https://github.com/pulls?q=is%3Aopen+is%3Apr+%28repo%3ADUNE%2Fduneopdet+OR+repo%3ADUNE%2Fdunecore+OR+repo%3ADUNE%2Fdunesw+OR+repo%3ADUNE%2Fduneana+OR+repo%3ADUNE%2Fdunetrigger+OR+repo%3ADUNE%2Fduneutil+OR+repo%3ADUNE%2Fdunereco+OR+repo%3ADUNE%2Fprotoduneana+OR+repo%3ADUNE%2Fdunesim+OR+repo%3ADUNE%2Fdunecalib+OR+repo%3ADUNE%2Fduneprototypes+OR+repo%3ADUNE%2Fdunedataprep+OR+repo%3ADUNE%2Fduneexamples+OR+repo%3ADUNE%2Fduneanaobj%29+archived%3Afalse)
+
+[Merged PRs](https://github.com/pulls?q=is%3Amerged+is%3Apr+%28repo%3ADUNE%2Fduneopdet+OR+repo%3ADUNE%2Fdunecore+OR+repo%3ADUNE%2Fdunesw+OR+repo%3ADUNE%2Fduneana+OR+repo%3ADUNE%2Fdunetrigger+OR+repo%3ADUNE%2Fduneutil+OR+repo%3ADUNE%2Fdunereco+OR+repo%3ADUNE%2Fprotoduneana+OR+repo%3ADUNE%2Fdunesim+OR+repo%3ADUNE%2Fdunecalib+OR+repo%3ADUNE%2Fduneprototypes+OR+repo%3ADUNE%2Fdunedataprep+OR+repo%3ADUNE%2Fduneexamples+OR+repo%3ADUNE%2Fduneanaobj%29+archived%3Afalse)
 
 ## Links to All Repositories
 
