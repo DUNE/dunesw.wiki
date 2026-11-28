@@ -172,13 +172,13 @@ Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and sel
 ### Distributing the Suite
 When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area).
 
-Starting with LArSoft v11 (dunesw v11_00_00d00), the suite is built only with `e28`:
+**Starting with LArSoft v11 (dunesw v11_00_00d00)**, the suite is built only with `e28`:
 ```sh
 source /path/to/duneutil/scripts/copyFromJenkins -q e28 dunesw-release-build
 ```
 This will fetch 26 tarballs (2 for each of 13 repositories: `e28` `prof` and `debug`) and two text files containing manifests.
 
-For releases based on LArSoft versions before v11, use `e26` and `c14` instead:
+**For releases based on LArSoft versions before v11**, use `e26` and `c14` instead:
 ```sh
 source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build
 ```
