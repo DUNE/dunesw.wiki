@@ -68,7 +68,24 @@ source /exp/dune/app/users/vito/CI/setup_ci.sh
 ```
 
 ### Step 2: Trigger CI Tests
-Run the following loop command to trigger tests for both `e26` and `c14` (in both `prof` and `debug` modes):
+Starting with LArSoft v11 (dunesw v11_00_00d00), DUNE is built only with `e28`. Run the following loop command to trigger tests for `e28` (in both `prof` and `debug` modes):
+```bash
+for i in e28; do 
+    for j in prof debug; do 
+        trigger_token_3 --build-delay 0 \
+                        --token -i dune \
+                        --role ci \
+                        --version develop \
+                        --force-platform slf7 \
+                        --quals "${i}:${j}" \
+                        --jobname dune_ci \
+                        --workflow duneswstandalone_wf
+
+    done; 
+done
+```
+
+For releases based on LArSoft versions before v11, use `e26` and `c14` instead:
 ```bash
 for i in e26 c14; do 
     for j in prof debug; do 
