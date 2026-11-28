@@ -170,15 +170,23 @@ Now, it's time to build on Jenkins. First, you must build the new release of the
 Log on to [Jenkins](https://buildmaster.fnal.gov/buildmaster/view/DUNE/) and select [dunesw-release-build](https://buildmaster.fnal.gov/buildmaster/view/DUNE/job/dunesw-release-build/) and, within that, "Build with Parameters". Enter in the version and start the build. This should take about 20 minutes.
 
 ### Distributing the Suite
-When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area):
+When the suite build is finished, fetch it on a gpvm using this [script](https://scisoft.fnal.gov/scisoft/bundles/tools/copyFromJenkins) (copy contents into your a script in your home area).
 
+Starting with LArSoft v11 (dunesw v11_00_00d00), the suite is built only with `e28`:
+```sh
+source /path/to/duneutil/scripts/copyFromJenkins -q e28 dunesw-release-build
+```
+This will fetch 26 tarballs (2 for each of 13 repositories: `e28` `prof` and `debug`) and two text files containing manifests.
+
+For releases based on LArSoft versions before v11, use `e26` and `c14` instead:
 ```sh
 source /path/to/duneutil/scripts/copyFromJenkins -q e26 -q c14 dunesw-release-build
 ```
+This will fetch 52 tarballs (4 for each of 13 repositories) and four text files containing manifests. 
 
 (this needs a lightly modified copyFromJenkins script to understand ALMA9.3 -- we used to need -m ALMA9 but no longer as of Nov 2025)
 
-This will fetch 52 tarballs (4 for each of 13 repositories) and four text files containing manifests.  Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
+Log back on to dune@dunegpvm01.fnal.gov and unpack all of these similarly to above:
 
 ```sh
 for i in /path/to/tarballs/*bz2; do tar -xf $i; done
